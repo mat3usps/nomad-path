@@ -1,0 +1,151 @@
+:host {
+  display: block;
+}
+
+.picker-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: calc(var(--space-unit) / 4) solid color-mix(in srgb, var(--color-text) 14%, transparent);
+  border-radius: var(--space-md);
+}
+
+.picker-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.picker-header h1 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-2xl);
+  line-height: var(--line-height-heading);
+  color: light-dark(var(--color-primary), var(--color-text-dark));
+}
+
+.picker-header p {
+  margin: 0;
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-body);
+}
+
+.picker-preview {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-unit);
+  max-width: calc(var(--space-xl) * 6);
+}
+
+.picker-preview img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--space-sm);
+  border: calc(var(--space-unit) / 4) solid color-mix(in srgb, var(--color-text) 14%, transparent);
+}
+
+.picker-preview figcaption,
+.picker-map-figure figcaption {
+  font-size: var(--font-size-sm);
+  color: color-mix(in srgb, var(--color-text) 78%, transparent);
+}
+
+.picker-map-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.picker-map {
+  width: 100%;
+  height: auto;
+  border-radius: var(--space-sm);
+  cursor: crosshair;
+}
+
+.picker-map:focus-visible {
+  outline: calc(var(--space-unit) / 2) solid var(--color-accent);
+  outline-offset: calc(var(--space-unit) / 2);
+}
+
+.picker-status {
+  margin: 0;
+  padding: var(--space-sm) var(--space-md);
+  border-left: var(--space-unit) solid var(--color-primary);
+  border-radius: var(--space-unit);
+  background-color: color-mix(in srgb, var(--color-primary) 12%, var(--color-surface));
+  font-size: var(--font-size-sm);
+}
+
+.picker-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.picker-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(calc(var(--space-xl) * 6), 1fr));
+  gap: var(--space-md);
+}
+
+.picker-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-unit);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.picker-field input {
+  width: 100%;
+  padding: var(--space-sm) calc(var(--space-sm) + var(--space-unit));
+  border: calc(var(--space-unit) / 4) solid color-mix(in srgb, var(--color-text) 24%, transparent);
+  border-radius: var(--space-sm);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.picker-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+}
+
+.picker-cancel-btn,
+.picker-confirm-btn {
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--space-sm);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-heading);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.picker-cancel-btn {
+  border: calc(var(--space-unit) / 4) solid color-mix(in srgb, var(--color-primary) 35%, transparent);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.picker-cancel-btn:hover {
+  background-color: color-mix(in srgb, var(--color-primary) 12%, var(--color-surface));
+}
+
+.picker-confirm-btn {
+  border: calc(var(--space-unit) / 4) solid transparent;
+  background-color: var(--color-accent);
+  color: var(--color-text-light);
+}
+
+.picker-confirm-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

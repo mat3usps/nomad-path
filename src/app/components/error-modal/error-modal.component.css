@@ -1,0 +1,149 @@
+:host {
+  display: contents;
+}
+
+.error-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: var(--space-md);
+  background-color: color-mix(in srgb, var(--color-background-dark) 70%, transparent);
+}
+
+.error-modal-dialog {
+  width: min(100%, calc(var(--space-xl) * 15));
+  max-height: 90dvh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-body);
+  border: calc(var(--space-unit) / 4) solid color-mix(in srgb, var(--color-error) 35%, transparent);
+  border-top: var(--space-unit) solid var(--color-error);
+  border-radius: var(--space-md);
+  box-shadow: 0 var(--space-sm) var(--space-lg) color-mix(in srgb, var(--color-background-dark) 28%, transparent);
+}
+
+.error-modal-header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.error-modal-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-xl);
+  height: var(--space-xl);
+  border-radius: var(--space-sm);
+  background-color: color-mix(in srgb, var(--color-error) 14%, var(--color-surface));
+  color: var(--color-error);
+}
+
+.error-modal-icon svg {
+  width: var(--space-lg);
+  height: var(--space-lg);
+}
+
+.error-modal-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-heading);
+  color: light-dark(var(--color-error), var(--color-text-dark));
+}
+
+.error-modal-icon-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-xl);
+  height: var(--space-xl);
+  padding: var(--space-unit);
+  border: calc(var(--space-unit) / 4) solid color-mix(in srgb, var(--color-text) 20%, transparent);
+  border-radius: var(--space-sm);
+  background-color: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.error-modal-icon-close svg {
+  width: var(--space-md);
+  height: var(--space-md);
+}
+
+.error-modal-icon-close:hover {
+  background-color: color-mix(in srgb, var(--color-text) 10%, var(--color-surface));
+}
+
+.error-modal-body {
+  padding: var(--space-sm) var(--space-md);
+  border-left: var(--space-unit) solid var(--color-error);
+  border-radius: var(--space-unit);
+  background-color: color-mix(in srgb, var(--color-error) 10%, var(--color-surface));
+}
+
+.error-modal-message {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-body);
+  color: var(--color-text);
+}
+
+.error-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+}
+
+.error-modal-action-close {
+  padding: var(--space-sm) var(--space-lg);
+  border: calc(var(--space-unit) / 4) solid transparent;
+  border-radius: var(--space-sm);
+  background-color: var(--color-primary);
+  color: var(--color-text-dark);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-heading);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.error-modal-action-close:hover {
+  background-color: color-mix(in srgb, var(--color-primary) 85%, var(--color-accent));
+}
+
+.error-modal-action-primary {
+  padding: var(--space-sm) var(--space-lg);
+  border: calc(var(--space-unit) / 4) solid transparent;
+  border-radius: var(--space-sm);
+  background-color: var(--color-accent);
+  color: var(--color-text-light);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-heading);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.error-modal-action-primary:hover {
+  background-color: color-mix(in srgb, var(--color-accent) 88%, var(--color-primary));
+}
+
+.error-modal-dialog:focus-visible,
+.error-modal-icon-close:focus-visible,
+.error-modal-action-close:focus-visible,
+.error-modal-action-primary:focus-visible {
+  outline: calc(var(--space-unit) / 2) solid var(--color-accent);
+  outline-offset: calc(var(--space-unit) / 2);
+}

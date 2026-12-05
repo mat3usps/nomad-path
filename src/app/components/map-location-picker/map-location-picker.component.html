@@ -1,0 +1,195 @@
+<section class="picker-page" aria-labelledby="map-picker-heading">
+  <header class="picker-header">
+    <h1 id="map-picker-heading">Choose Location on Map</h1>
+    @if (pendingPhoto(); as photo) {
+      <p>
+        Select the coordinates on the map for
+        <strong>{{ photo.fileName }}</strong> or cancel to return to your Nomad Path.
+      </p>
+    } @else {
+      <p>
+        Click anywhere on the map or use the arrow keys to pick coordinates for a stop.
+      </p>
+    }
+  </header>
+
+  @if (pendingPhoto(); as photo) {
+    @if (photo.previewUrl) {
+      <figure class="picker-preview">
+        <img [src]="photo.previewUrl" [alt]="photo.fileName" />
+        <figcaption>{{ photo.fileName }}</figcaption>
+      </figure>
+    }
+  }
+
+  <figure class="picker-map-figure">
+    <svg
+      #mapSvg
+      class="picker-map"
+      viewBox="0 0 800 400"
+      role="application"
+      tabindex="0"
+      aria-labelledby="picker-map-title"
+      aria-describedby="picker-map-instructions"
+      (click)="onMapClick($event)"
+      (keydown)="onMapKeydown($event)"
+    >
+      <title id="picker-map-title">
+        Interactive world map for picking latitude and longitude
+      </title>
+
+      <rect
+        x="0"
+        y="0"
+        width="800"
+        height="400"
+        fill="var(--color-surface)"
+        stroke="var(--color-primary)"
+        stroke-width="2"
+      />
+
+      @for (gridX of longitudeGrid; track gridX.lon) {
+        <line
+          [attr.x1]="gridX.x"
+          y1="0"
+          [attr.x2]="gridX.x"
+          y2="400"
+          stroke="color-mix(in srgb, var(--color-text) 18%, transparent)"
+          stroke-width="1"
+          [attr.stroke-dasharray]="gridX.lon === 0 ? null : '4 4'"
+        />
+      }
+
+      @for (gridY of latitudeGrid; track gridY.lat) {
+        <line
+          x1="0"
+          [attr.y1]="gridY.y"
+          x2="800"
+          [attr.y2]="gridY.y"
+          stroke="color-mix(in srgb, var(--color-text) 18%, transparent)"
+          stroke-width="1"
+          [attr.stroke-dasharray]="gridY.lat === 0 ? null : '4 4'"
+        />
+      }
+
+      @for (marker of existingMarkers(); track marker.id) {
+        <g>
+          <title>Existing stop: {{ marker.label }}</title>
+          <circle
+            [attr.cx]="marker.x"
+            [attr.cy]="marker.y"
+            r="5"
+            fill="var(--color-primary)"
+            opacity="0.45"
+          />
+        </g>
+      }
+
+      @if (selectedCoordinates(); as selected) {
+        <g>
+          <line
+            [attr.x1]="selected.x"
+            y1="0"
+            [attr.x2]="selected.x"
+            y2="400"
+            stroke="var(--color-accent)"
+            stroke-width="1"
+            stroke-dasharray="3 3"
+          />
+          <line
+            x1="0"
+            [attr.y1]="selected.y"
+            x2="800"
+            [attr.y2]="selected.y"
+            stroke="var(--color-accent)"
+            stroke-width="1"
+            stroke-dasharray="3 3"
+          />
+          <circle
+            [attr.cx]="selected.x"
+            [attr.cy]="selected.y"
+            r="9"
+            fill="var(--color-accent)"
+            stroke="var(--color-surface)"
+            stroke-width="2.5"
+          />
+        </g>
+      }
+    </svg>
+    <figcaption id="picker-map-instructions">
+      Click on the map or use Arrow keys (hold Shift for larger steps) to set the location pin.
+    </figcaption>
+  </figure>
+
+  <p class="picker-status" role="status" aria-live="polite">
+    @if (selectedCoordinates(); as selected) {
+      Selected location: {{ selected.latitude }}, {{ selected.longitude }}
+    } @else {
+      No location selected yet. Click the map or enter coordinates below.
+    }
+  </p>
+
+  <form class="picker-form" (submit)="onConfirm($event)">
+    <div class="picker-fields">
+      <label class="picker-field">
+        <span>Stop Label</span>
+        <input
+          type="text"
+          required
+          [value]="label()"
+          (input)="onLabelInput($event)"
+        />
+      </label>
+
+      <label class="picker-field">
+        <span>Latitude</span>
+        <input
+          type="number"
+          step="any"
+          min="-90"
+          max="90"
+          required
+          [value]="latitude()"
+          (input)="onLatitudeInput($event)"
+        />
+      </label>
+
+      <label class="picker-field">
+        <span>Longitude</span>
+        <input
+          type="number"
+          step="any"
+          min="-180"
+          max="180"
+          required
+          [value]="longitude()"
+          (input)="onLongitudeInput($event)"
+        />
+      </label>
+
+      <label class="picker-field">
+        <span>Date &amp; Time</span>
+        <input
+          type="datetime-local"
+          step="1"
+          required
+          [value]="datetime()"
+          (input)="onDatetimeInput($event)"
+        />
+      </label>
+    </div>
+
+    <div class="picker-actions">
+      <button type="button" class="picker-cancel-btn" (click)="cancel()">
+        Cancel
+      </button>
+      <button
+        type="submit"
+        class="picker-confirm-btn"
+        [disabled]="!canConfirm()"
+      >
+        Confirm Location
+      </button>
+    </div>
+  </form>
+</section>

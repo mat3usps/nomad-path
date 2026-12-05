@@ -1,0 +1,82 @@
+@if (isOpen()) {
+  <div class="error-modal-backdrop" role="presentation">
+    <section
+      #dialogElement
+      class="error-modal-dialog"
+      role="alertdialog"
+      aria-modal="true"
+      [attr.aria-labelledby]="titleId"
+      [attr.aria-describedby]="messageId"
+      tabindex="-1"
+      (keydown)="onDialogKeydown($event)"
+    >
+      <header class="error-modal-header">
+        <span class="error-modal-icon" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            focusable="false"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+        </span>
+
+        <h2 [id]="titleId" class="error-modal-title">{{ title }}</h2>
+
+        <button
+          type="button"
+          class="error-modal-icon-close"
+          [attr.aria-label]="closeLabel"
+          (click)="close()"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            focusable="false"
+            aria-hidden="true"
+          >
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </header>
+
+      <div class="error-modal-body">
+        <p [id]="messageId" class="error-modal-message">{{ message }}</p>
+      </div>
+
+      <footer class="error-modal-footer">
+        <button
+          #closeButton
+          type="button"
+          class="error-modal-action-close"
+          (click)="close()"
+        >
+          {{ closeLabel }}
+        </button>
+
+        @if (actionLabel) {
+          <button
+            #primaryActionButton
+            type="button"
+            class="error-modal-action-primary"
+            (click)="triggerAction()"
+          >
+            {{ actionLabel }}
+          </button>
+        }
+      </footer>
+    </section>
+  </div>
+}

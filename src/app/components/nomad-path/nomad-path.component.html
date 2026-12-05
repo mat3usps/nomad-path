@@ -1,0 +1,215 @@
+<section aria-labelledby="nomad-path-heading">
+  <header>
+    <h1 id="nomad-path-heading">Nomad Path</h1>
+    <p>Chronological route built from geolocation and date/time records.</p>
+  </header>
+
+  <section aria-labelledby="summary-heading">
+    <h2 id="summary-heading">Journey Summary</h2>
+    <dl>
+      <dt>Total Stops</dt>
+      <dd>{{ legs().length }}</dd>
+
+      <dt>Total Distance</dt>
+      <dd>{{ totalDistanceKm() | number: '1.1-1' }} km</dd>
+
+      <dt>Date Range</dt>
+      <dd>
+        @if (dateRange(); as range) {
+          <time [attr.datetime]="range.start">{{ range.start | date: 'medium' }}</time>
+          to
+          <time [attr.datetime]="range.end">{{ range.end | date: 'medium' }}</time>
+        } @else {
+          No records yet
+        }
+      </dd>
+    </dl>
+
+    <p>
+      @if (legs().length > 0) {
+        <button type="button" (click)="clearAll()">Clear path</button>
+      }
+      <button type="button" (click)="restoreSamples()">Restore sample path</button>
+    </p>
+  </section>
+
+  <section aria-labelledby="map-heading">
+    <h2 id="map-heading">Path Map</h2>
+
+    @if (legs().length === 0) {
+      <p>Upload a geotagged photo in the side panel or restore the sample path to visualize stops.</p>
+    } @else {
+      <figure>
+        <svg
+          viewBox="0 0 800 400"
+          width="800"
+          height="400"
+          role="img"
+          aria-labelledby="svg-map-title"
+        >
+          <title id="svg-map-title">
+            Equirectangular world coordinate plot of the nomad path with {{ legs().length }} stops
+          </title>
+
+          <rect
+            x="0"
+            y="0"
+            width="800"
+            height="400"
+            fill="var(--color-surface)"
+            stroke="var(--color-primary)"
+            stroke-width="2"
+          />
+
+          @for (gridX of longitudeGrid; track gridX.lon) {
+            <line
+              [attr.x1]="gridX.x"
+              y1="0"
+              [attr.x2]="gridX.x"
+              y2="400"
+              stroke="color-mix(in srgb, var(--color-text) 18%, transparent)"
+              stroke-width="1"
+              [attr.stroke-dasharray]="gridX.lon === 0 ? null : '4 4'"
+            />
+          }
+
+          @for (gridY of latitudeGrid; track gridY.lat) {
+            <line
+              x1="0"
+              [attr.y1]="gridY.y"
+              x2="800"
+              [attr.y2]="gridY.y"
+              stroke="color-mix(in srgb, var(--color-text) 18%, transparent)"
+              stroke-width="1"
+              [attr.stroke-dasharray]="gridY.lat === 0 ? null : '4 4'"
+            />
+          }
+
+          @if (waypoints().length > 1) {
+            <polyline
+              [attr.points]="polylinePoints()"
+              fill="none"
+              stroke="var(--color-primary)"
+              stroke-width="2.5"
+              stroke-linejoin="round"
+            />
+          }
+
+          @for (point of waypoints(); track point.leg.record.id) {
+            <g>
+              <title>
+                Stop {{ point.leg.index }}: {{ point.leg.record.label }} ({{ point.leg.record.latitude }}, {{ point.leg.record.longitude }})
+              </title>
+              <circle
+                [attr.cx]="point.x"
+                [attr.cy]="point.y"
+                r="7"
+                [attr.fill]="point.leg.record.source === 'photo' ? 'var(--color-accent)' : 'var(--color-primary)'"
+                stroke="var(--color-surface)"
+                stroke-width="2"
+              />
+              <text
+                [attr.x]="point.x + 10"
+                [attr.y]="point.y - 6"
+                fill="var(--color-text)"
+                font-size="11"
+              >
+                {{ point.leg.index }}. {{ point.leg.record.label }}
+              </text>
+            </g>
+          }
+        </svg>
+        <figcaption>
+          Equirectangular coordinate projection (longitude -180 to 180, latitude 90 to -90). Terracotta markers denote photo-extracted stops.
+        </figcaption>
+      </figure>
+    }
+  </section>
+
+  <section aria-labelledby="timeline-heading">
+    <h2 id="timeline-heading">Path Records</h2>
+
+    @if (legs().length === 0) {
+      <p>No records in the nomad path.</p>
+    } @else {
+      <ol>
+        @for (leg of legs(); track leg.record.id) {
+          <li>
+            <article>
+              <h3>Stop #{{ leg.index }}: {{ leg.record.label }}</h3>
+
+              <dl>
+                <dt>Date &amp; Time</dt>
+                <dd>
+                  <time [attr.datetime]="leg.record.datetime">
+                    {{ leg.record.datetime | date: 'medium' }}
+                  </time>
+                </dd>
+
+                <dt>Coordinates</dt>
+                <dd>
+                  {{ leg.record.latitude | number: '1.4-6' }},
+                  {{ leg.record.longitude | number: '1.4-6' }}
+                </dd>
+
+                @if (leg.record.altitudeMeters !== undefined) {
+                  <dt>Altitude</dt>
+                  <dd>{{ leg.record.altitudeMeters }} m</dd>
+                }
+
+                <dt>Source</dt>
+                <dd>
+                  @switch (leg.record.source) {
+                    @case ('photo') {
+                      Photo EXIF ({{ leg.record.photoName }})
+                    }
+                    @case ('manual') {
+                      Manual entry
+                    }
+                    @default {
+                      Sample trail
+                    }
+                  }
+                </dd>
+
+                <dt>Leg Distance</dt>
+                <dd>{{ leg.distanceFromPreviousKm | number: '1.1-1' }} km</dd>
+
+                <dt>Cumulative Distance</dt>
+                <dd>{{ leg.cumulativeDistanceKm | number: '1.1-1' }} km</dd>
+              </dl>
+
+              @if (leg.record.photoPreviewUrl) {
+                <figure>
+                  <img
+                    [src]="leg.record.photoPreviewUrl"
+                    [alt]="leg.record.label"
+                    width="180"
+                  />
+                  <figcaption>{{ leg.record.photoName || leg.record.label }}</figcaption>
+                </figure>
+              }
+
+              <p>
+                <button type="button" (click)="removeStop(leg.record.id)">
+                  Remove stop
+                </button>
+              </p>
+            </article>
+          </li>
+        }
+      </ol>
+    }
+  </section>
+</section>
+
+@if (missingLocationPhoto(); as pendingPhoto) {
+  <app-error-modal
+    title="Geolocation Data Missing"
+    [message]="missingLocationMessage()"
+    closeLabel="Cancel"
+    actionLabel="Choose location on map"
+    (closed)="cancelMissingLocation()"
+    (action)="goToMapLocationPicker()"
+  />
+}

@@ -1,0 +1,163 @@
+<section aria-labelledby="upload-heading">
+  <h2 id="upload-heading">Photo Upload &amp; Record</h2>
+
+  <p>
+    <label for="photo-file-input">Upload photo(s) with EXIF geolocation and date/time</label>
+    <input
+      id="photo-file-input"
+      type="file"
+      accept="image/*"
+      multiple
+      (change)="onFilesSelected($event)"
+    />
+  </p>
+
+  @if (isExtracting()) {
+    <p role="status" aria-live="polite">Extracting EXIF metadata...</p>
+  }
+
+  @if (statusMessage(); as status) {
+    <p role="status" aria-live="polite">{{ status }}</p>
+  }
+
+  @if (errorMessage(); as warning) {
+    <p role="alert">{{ warning }}</p>
+  }
+
+  @if (queuedPhotos().length > 0) {
+    <section aria-labelledby="extracted-queue-heading">
+      <h3 id="extracted-queue-heading">Extracted Photos ({{ queuedPhotos().length }})</h3>
+
+      @if (validQueuedCount() > 1) {
+        <p>
+          <button type="button" (click)="addAllValidQueued()">
+            Add all {{ validQueuedCount() }} valid photos to path
+          </button>
+        </p>
+      }
+
+      <ul>
+        @for (item of queuedPhotos(); track item.queueId) {
+          <li>
+            <article>
+              <h4>{{ item.fileName }}</h4>
+
+              @if (item.previewUrl) {
+                <figure>
+                  <img [src]="item.previewUrl" [alt]="item.fileName" width="120" />
+                  <figcaption>{{ item.fileName }}</figcaption>
+                </figure>
+              }
+
+              <dl>
+                <dt>Geolocation</dt>
+                <dd>
+                  @if (item.latitude !== null && item.longitude !== null) {
+                    {{ item.latitude }}, {{ item.longitude }}
+                  } @else {
+                    Not found in EXIF
+                  }
+                </dd>
+
+                <dt>Date &amp; Time</dt>
+                <dd>
+                  @if (item.datetime) {
+                    {{ item.datetime }} ({{ item.datetimeSource }})
+                  } @else {
+                    Not found
+                  }
+                </dd>
+              </dl>
+
+              <p>
+                <button type="button" (click)="loadIntoForm(item)">
+                  Load into form
+                </button>
+                @if (item.latitude !== null && item.longitude !== null && item.datetime) {
+                  <button type="button" (click)="addQueuedPhotoDirectly(item)">
+                    Add directly
+                  </button>
+                }
+                <button type="button" (click)="removeFromQueue(item.queueId)">
+                  Discard
+                </button>
+              </p>
+            </article>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+
+  <form (submit)="onSubmit($event)">
+    <fieldset>
+      <legend>New Path Record</legend>
+
+      @if (activePhotoPreviewUrl(); as preview) {
+        <figure>
+          <img
+            [src]="preview"
+            [alt]="activePhotoName() || 'Uploaded photo preview'"
+            width="160"
+          />
+          <figcaption>{{ activePhotoName() }}</figcaption>
+        </figure>
+      }
+
+      <p>
+        <label for="record-label">Stop Label</label>
+        <input
+          id="record-label"
+          type="text"
+          required
+          [value]="label()"
+          (input)="onLabelInput($event)"
+        />
+      </p>
+
+      <p>
+        <label for="record-latitude">Latitude</label>
+        <input
+          id="record-latitude"
+          type="number"
+          step="any"
+          min="-90"
+          max="90"
+          required
+          [value]="latitude()"
+          (input)="onLatitudeInput($event)"
+        />
+      </p>
+
+      <p>
+        <label for="record-longitude">Longitude</label>
+        <input
+          id="record-longitude"
+          type="number"
+          step="any"
+          min="-180"
+          max="180"
+          required
+          [value]="longitude()"
+          (input)="onLongitudeInput($event)"
+        />
+      </p>
+
+      <p>
+        <label for="record-datetime">Date &amp; Time</label>
+        <input
+          id="record-datetime"
+          type="datetime-local"
+          step="1"
+          required
+          [value]="datetime()"
+          (input)="onDatetimeInput($event)"
+        />
+      </p>
+
+      <p>
+        <button type="submit" [disabled]="!canSubmit()">Confirm &amp; Add to Path</button>
+      </p>
+    </fieldset>
+  </form>
+</section>

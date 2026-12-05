@@ -1,0 +1,13 @@
+A marca do nosso app para nômades digitais deve transmitir liberdade, descoberta e conexão — sem perder a sensação de confiança e praticidade.
+
+A cor principal será um verde-azulado profundo (#164B45), inspirado na natureza e em lugares tranquilos para trabalhar. Para ações principais e destaques, usaremos terracota (#E47B5D), trazendo energia e um toque de aventura.
+
+No modo claro, o fundo será areia suave (#F6F2E9), com cartões em branco quente (#FFFEFA). No modo escuro, usaremos verde-petróleo (#102C29) como fundo e verde-acinzentado (#1D3A35) para superfícies.
+
+Para textos, usaremos carvão esverdeado (#24312E) no modo claro e branco suave (#F8F6F0) no modo escuro. Mensagens de erro usarão vermelho queimado (#C94F4F).
+
+A tipografia para títulos será Montserrat; para textos corridos, Inter, priorizando leitura confortável em telas pequenas.
+
+A interface deve refletir interesses comuns da comunidade — viagens, trabalho remoto, natureza, cafés e encontros — usando ilustrações e ícones simples, sem sobrecarregar a experiência.
+
+Os espaçamentos serão baseados em múltiplos de 4px: Pequeno: 8px, Médio: 16px, Grande: 24px, Extra-Grande: 32px
